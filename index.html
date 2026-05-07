@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para mi Amor</title>
+    <title>Para mi niña ✨</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
     <!-- Librería de Confeti -->
@@ -62,11 +62,11 @@
 
         /* Ajuste global para subir los botones incrementando el padding inferior */
         #screen-1 {
-            padding: 0 0 70px 0; /* Padding inferior incrementado */
+            padding: 0 0 110px 0; /* Padding inferior incrementado para levantar el botón */
             justify-content: flex-start;
         }
         #screen-2, #screen-3, #screen-4, #screen-5 {
-            padding: 0 20px 70px 20px; /* Padding inferior incrementado */
+            padding: 0 20px 110px 20px; /* Padding inferior incrementado para levantar los botones */
             justify-content: flex-start;
         }
 
@@ -98,7 +98,7 @@
             justify-content: center;
             align-items: center;
             width: 100%;
-            padding-bottom: 40px; /* Esto empuja visualmente el centro hacia arriba */
+            padding-bottom: 20px; /* Reducido levemente para balancear el aumento del padding inferior general */
         }
 
         h2 { 
@@ -752,7 +752,7 @@
         <!-- PANTALLA 1: The Unlock -->
         <section id="screen-1" class="screen active">
             <div class="red-header animate-up">
-                <h2>🤍 Bienvenida mi niña ✨ 🤍</h2>
+                <h2>Bienvenida mi niña ✨</h2>
             </div>
             
             <div class="envelope-container animate-up delay-1" id="main-envelope">
@@ -775,7 +775,7 @@
             </div>
 
             <div class="ios-slider-container animate-up delay-3">
-                <span class="ios-slider-text">🤍 deslizaParaDesbloquear</span>
+                <span class="ios-slider-text">Desliza para desbloquear</span>
                 <input type="range" id="ios-slider" min="0" max="100" value="0">
             </div>
         </section>
@@ -786,7 +786,7 @@
                 
                 <!-- Contenedor centrado dinámicamente -->
                 <div class="center-content">
-                    <h2>'NUESTROS RECUERDOS'</h2>
+                    <h2>Nuestros recuerdos 📸</h2>
                     <p style="font-size: 15px; opacity: 0.7; margin-bottom: 20px;">(Desliza o toca las tarjetas)</p>
                     
                     <div class="gallery-wrapper">
@@ -798,7 +798,7 @@
                     </div>
                 </div>
 
-                <button class="btn nav-btn" onclick="nextScreen(3)">Ir al Corazonómetro ❤️</button>
+                <button class="btn nav-btn" onclick="nextScreen(3)">Ir al corazonómetro ❤️</button>
             </div>
         </section>
 
@@ -808,7 +808,7 @@
                 
                 <!-- Contenedor centrado dinámicamente -->
                 <div class="center-content">
-                    <h2 id="meter-title">¿CUÁNTO TE AMO?</h2>
+                    <h2 id="meter-title">¿Cuánto te amo?</h2>
                     
                     <div class="corazonometro-wrapper">
                         <div class="planet-container">
@@ -824,7 +824,7 @@
                                 <circle cx="15" cy="62" r="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
                                 <circle cx="85" cy="38" r="2.5" fill="#fff" stroke="#333" stroke-width="1.5"/>
                             </svg>
-                            <div class="infinito-text" id="infinito-text">¡INFINITO!</div>
+                            <div class="infinito-text" id="infinito-text">¡Infinito!</div>
                         </div>
 
                         <div class="slider-track-container">
@@ -838,14 +838,14 @@
                     </div>
                 </div>
                 
-                <button id="btn-to-music" class="btn nav-btn invisible" onclick="nextScreen(4)">Siguiente Sorpresa 🎵</button>
+                <button id="btn-to-music" class="btn nav-btn invisible" onclick="nextScreen(4)">Siguiente sorpresa 🎵</button>
             </div>
         </section>
 
         <!-- PANTALLA 4: Banda Sonora -->
         <section id="screen-4" class="screen">
             <div class="content-wrapper">
-                <h2>'NUESTRA CANCIÓN'</h2>
+                <h2>Nuestra canción 🎧</h2>
                 
                 <div class="record-player" id="record-player">
                     <div class="vinyl-wrapper">
@@ -855,7 +855,7 @@
                     </div>
                     <div class="tonearm-base"></div>
                     <div class="tonearm"></div>
-                    <audio id="love-song" src="assets/musica/ContigoSiempre-AlejandroFernandez.mp3"></audio>
+                    <audio id="love-song" src="assets/music/ContigoSiempre-AlejandroFernandez.mp3"></audio>
                 </div>
                 
                 <div class="player-controls">
@@ -868,26 +868,84 @@
                 
                 <div class="letter-scroll">
                     <p class="handwriting">
-                        <span style="font-size: 16px; color: var(--primary-color); font-family: var(--font-main); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 15px; letter-spacing: 1px;">Letra de nuestro amor</span>
-                        "Te miré y el mundo se detuvo un momento<br>
-                        Me acerqué y te juro que me faltaba el aliento<br>
-                        Yo no sé cómo lo haces, pero me tienes volando<br>
-                        Y no quiero bajar si no es para estarte besando...<br><br>
-                        Contigo quiero amor, contigo quiero vida<br>
-                        Contigo quiero todo, contigo no hay salida<br>
-                        Contigo para siempre, contigo cada día..."<br><br>
-                        <span style="font-size: 18px; color: #777;">- Tu programador favorito -</span>
+                        <span style="font-size: 16px; color: var(--primary-color); font-family: var(--font-main); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 15px; letter-spacing: 1px;">Contigo siempre</span>
+                        Le doy gracias al destino
+                        Por cruzarte en mi camino
+                        No sé qué sería de mi vida
+                        Si, conmigo, tú no estuvieras hoy<br>
+
+                        No hay nada más hermoso
+                        Que acompañarte en cada momento
+                        Momentos buenos o malos
+                        Siguen firmes mis sentimientos
+                        Por ti, no cambian<br>
+
+                        Sabes muy bien que al lado tuyo
+                        Quiero estar en un futuro
+                        Envejecer a tu lado
+                        Sería lo mejor que me podría pasar<br>
+
+                        Y yo quiero estar contigo siempre
+                        Y es que cada día que pasa, más crece
+                        Este sentimiento por ti, mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Y yo quiero estar contigo siempre
+                        Y es que cada día que pasa, más crece
+                        Este sentimiento por ti, mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Y es que yo no imagino un mundo sin ti, mi amor
+                        Tú eres la única que a mi vida le da la razón
+                        Eres la causa y el motivo de mi inspiración
+                        Te amo, te amo<br>
+
+                        Yo jamás pensé que me llegaría a enamorar
+                        De una manera tan loca que no puedo controlar
+                        Eres lo más lindo que a mi vida Dios le pudo brindar
+                        Te amo, te amo<br>
+
+                        Yo solo quiero estar contigo siempre
+                        Yo sé muy bien lo que conmigo sientes
+                        Y así nomás y así nomás, me enamoré
+                        Y así nomás y así nomás, te enamoré<br>
+
+                        Yo solo quiero estar contigo siempre
+                        Yo sé muy bien lo que conmigo sientes
+                        Y así nomás y así nomás, me enamoré
+                        Y así nomás y así nomás, te enamoré<br>
+
+                        Solo quiero cuidarte, el alma llenarte
+                        Con besos, juraré despertarte
+                        Porque con solo mirarte, aprendí a no olvidarte
+                        Y solo sigo adorándote<br>
+
+                        Y yo quiero estar contigo siempre (esto es amor)
+                        Y es que cada día que pasa (pasa), más crece
+                        Este sentimiento por ti (mi corazón), mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Yo quiero estar contigo siempre (esto es amor)
+                        Y es que cada día que pasa (pasa), más crece
+                        Este sentimiento por ti (mi corazón), mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh<br><br>
+                        <span style="font-size: 18px; color: #777;">- Tu niño favorito 😊 -</span>
                     </p>
                 </div>
                 
-                <button class="btn nav-btn" onclick="nextScreen(5)">El Regalo Final 🎁</button>
+                <button class="btn nav-btn" onclick="nextScreen(5)">El regalo final 🎁</button>
             </div>
         </section>
 
         <!-- PANTALLA 5: Cupones -->
         <section id="screen-5" class="screen">
             <div class="content-wrapper">
-                <h2>♥ VALE REGALO ♥</h2>
+                <h2>Vale regalo 🎫</h2>
                 
                 <div class="main-ticket">
                     <div class="ticket-content">
@@ -924,7 +982,7 @@
                     </div>
                 </div>
 
-                <button class="btn nav-btn redeem-btn" onclick="submitRedeem(this)">CANJEAR CUPÓN ♥</button>
+                <button class="btn nav-btn redeem-btn" onclick="submitRedeem(this)">Canjear cupón 👈</button>
             </div>
         </section>
 
@@ -973,10 +1031,10 @@
         // Rutas y textos actualizados según los momentos que pediste
         const memories = [
             { text: "Mi novia hermosa ❤️", emoji: "🥰", class: "img-1", image: "assets/img/novia.jpg" },
-            { text: "Nuestra primera cita...<br>Pura magia ✨", emoji: "☕", class: "img-2", image: "assets/img/primera-cita.jpg" },
-            { text: "Nuestro primer aniversario 🥂", emoji: "❤️", class: "img-3", image: "assets/img/aniversario.jpg" },
-            { text: "Jugando juntos 🎮", emoji: "🕹️", class: "img-1", image: "assets/img/jugando.jpg" },
-            { text: "Un momento random 🤪", emoji: "📸", class: "img-2", image: "assets/img/random.jpg" }
+            { text: "Nuestra primer mes...<br>Pura magia ✨", emoji: "☕", class: "img-2", image: "assets/img/primer-mes.jpg" },
+            { text: "Me encanta tus labios 💋", emoji: "❤️", class: "img-3", image: "assets/img/me-encanta-tus-labios.jpg" },
+            { text: "Jugando juntos 🎮", emoji: "🕹️", class: "img-1", image: "assets/img/jugando-juntos.jpg" },
+            { text: "Un momento random 🤪", emoji: "📸", class: "img-2", image: "assets/img/momento-random.jpg" }
         ];
         
         let currentMemory = 0;
@@ -1121,7 +1179,7 @@
             const originalText = btn.innerHTML;
             btn.innerHTML = `<span style="width:100%; text-align:center;">CANJEANDO... 💖</span>`;
             
-            const phoneNumber = "00000000000"; 
+            const phoneNumber = "51924903514"; 
             const message = encodeURIComponent(`¡Hola amor! Acabo de canjear mi cupón interactivo: *${selectedCoupon}*. ¡Dime a qué hora empezamos! ❤️✨`);
             
             setTimeout(() => {
