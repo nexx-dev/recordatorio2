@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <!-- Librería de Confeti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #fdf4f0; 
+            --primary-color: #9b2226; 
+            --accent-color: #d65a5a;
+            --text-color: #333333;
+            --font-main: 'Poppins', sans-serif;
+            --font-hand: 'Caveat', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            color: var(--text-color);
+            overflow: hidden; 
+        }
+
+        #app-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+        }
+
+        .screen {
+            position: absolute;
+            top: 0; left: 0; 
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.98);
+            overflow-y: auto; 
+            overflow-x: hidden;
+        }
+
+        /* Ajuste global para que el fondo de todas las pantallas sea exacto */
+        #screen-1 {
+            padding: 0 0 40px 0; /* Padding inferior para el botón */
+            justify-content: flex-start;
+        }
+        #screen-2, #screen-3, #screen-4, #screen-5 {
+            padding: 0 20px 40px 20px; /* Padding inferior idéntico al screen 1 */
+            justify-content: flex-start;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* Clase para centrar el contenido verticalmente en el espacio sobrante */
+        .center-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        h2 { 
+            margin-bottom: 15px; 
+            color: var(--text-color); 
+            text-align: center;
+            font-size: 32px;
+        }
+
+        p { text-align: center; line-height: 1.5; }
+        .hidden { display: none !important; }
+
+        /* =========================================
+           PANTALLA 1: THE UNLOCK 
+           ========================================= */
+        .red-header {
+            width: 100%;
+            height: 35vh; /* Altura ajustada */
+            min-height: 220px;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom-left-radius: 40px; 
+            border-bottom-right-radius: 40px;
+            padding-bottom: 20px;
+        }
+
+        .red-header h2 {
+            color: white;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-shadow: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .envelope-container {
+            margin-top: -75px; /* Mitad de la altura del SVG (150/2) para que cruce la línea exactamente */
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .svg-envelope {
+            width: 220px;
+            height: 150px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+        }
+
+        .welcome-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .welcome-text h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .welcome-text p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .arrow-down {
+            margin-top: 15px;
+            font-size: 30px;
+            color: var(--primary-color);
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .ios-slider-container {
+            width: 85%;
+            max-width: 400px;
+            height: 60px;
+            border: 3px solid var(--text-color);
+            border-radius: 35px;
+            position: relative;
+            margin-top: auto; /* Empuja el slider hacia abajo */
+            margin-bottom: 0; /* Controlado por el padding de .screen */
+            background: transparent;
+            display: flex;
+            align-items: center;
+        }
+
+        .ios-slider-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-color);
+            letter-spacing: 1px;
+            pointer-events: none;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding-left: 20px;
+        }
+
+        #ios-slider {
+            width: 100%; 
+            height: 100%;
+            appearance: none; 
+            background: transparent;
+            outline: none; 
+            z-index: 2;
+            margin: 0;
+            padding: 0 4px;
+        }
+
+        #ios-slider::-webkit-slider-thumb {
+            appearance: none; 
+            width: 46px; 
+            height: 46px;
+            background: var(--bg-color);
+            border: 3px solid var(--text-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 2px var(--bg-color);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d65a5a"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            background-size: 60%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+        /* =========================================
+           PANTALLAS 2 A 5 
+           ========================================= */
+        
+        .content-wrapper {
+            width: 100%;
+            max-width: 500px;
+            height: 100%; /* Forzar altura completa para distribuir elementos */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2; 
+            padding-top: 40px;
+        }
+
+        /* Asegurar que los botones de navegación vayan al final */
+        .nav-btn {
+            margin-top: auto !important; 
+            margin-bottom: 0 !important; /* El padding inferior ahora lo da .screen */
+        }
+
+        /* --- Pantalla 2: Galería --- */
+        .gallery-wrapper {
+            position: relative; 
+            width: 100%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+        .gallery-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        .polaroid {
+            background: white; 
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease, z-index 0.4s ease;
+            width: 250px; 
+            text-align: center;
+            position: absolute;
+            border-radius: 4px;
+            border: 2px solid #eaeaea;
+        }
+        .polaroid.prev {
+            transform: translateX(-65px) scale(0.85) rotate(-6deg);
+            z-index: 1;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        .polaroid.current {
+            transform: translateX(0) scale(1) rotate(1deg);
+            z-index: 3;
+            opacity: 1;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+        .polaroid.next {
+            transform: translateX(65px) scale(0.85) rotate(6deg);
+            z-index: 1;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        .polaroid.hidden {
+            transform: scale(0.6) translateY(-20px);
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .arrow-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: absolute;
+            z-index: 10;
+        }
+        .arrow-btn.left { left: 5px; }
+        .arrow-btn.right { right: 5px; }
+        .arrow-btn:active { transform: scale(0.8); background: var(--primary-color); color: white; }
+
+        .photo-placeholder {
+            height: 220px; 
+            background: #f0f0f0;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 70px; 
+            margin-bottom: 15px;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        .img-1 { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+        .img-2 { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .img-3 { background: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%); }
+
+        .handwriting { font-family: var(--font-hand); font-size: 28px; color: #222; }
+
+
+        /* =========================================
+           PANTALLA 3: CORAZONÓMETRO 
+           ========================================= */
+        #screen-3 h2 { color: var(--text-color); margin-bottom: 10px; }
+        
+        .corazonometro-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 15px 0 25px 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .planet-container {
+            position: relative;
+            height: 90px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: -15px; 
+            z-index: 4;
+        }
+
+        .planet-svg {
+            width: 80px;
+            height: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .infinito-text {
+            position: absolute;
+            right: 10%;
+            top: 20px;
+            font-family: var(--font-hand);
+            font-size: 32px;
+            color: var(--text-color);
+            font-weight: bold;
+            transform: rotate(-10deg);
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .infinito-text.visible {
+            opacity: 1;
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .slider-track-container {
+            position: relative;
+            width: 70px; 
+            height: 380px; /* Altura incrementada para aprovechar el espacio */
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .slider-track-bg {
+            position: absolute;
+            top: 0;
+            width: 44px; 
+            height: 100%;
+            background: #ffffff;
+            border: 3px solid var(--text-color);
+            border-radius: 25px;
+            overflow: hidden; 
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .slider-fill-visual {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            height: 0%;
+            transition: height 0.1s linear;
+        }
+
+        #love-meter {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            width: 380px; /* Ajustado para coincidir con la altura del contenedor */
+            height: 70px; 
+            appearance: none;
+            background: transparent;
+            outline: none;
+            z-index: 3;
+            margin: 0;
+            padding: 0;
+        }
+
+        #love-meter::-webkit-slider-thumb {
+            appearance: none;
+            width: 55px;
+            height: 55px;
+            background-color: transparent;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g transform="rotate(90, 12, 12)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="%23d65a5a" stroke="%23333" stroke-width="1.5"/></g></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .meter-status { font-size: 32px; font-weight: bold; margin-top: 10px; font-family: var(--font-main); }
+
+
+        /* =========================================
+           PANTALLA 4: MÚSICA 
+           ========================================= */
+        .record-player {
+            width: 260px;
+            height: 260px; 
+            background: #f5f5f5;
+            border: 3px solid var(--text-color);
+            border-radius: 20px;
+            position: relative;
+            margin: 15px 0 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05), 0 8px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+        }
+        
+        .record-player::before, .record-player::after {
+            content: ''; position: absolute; width: 8px; height: 8px;
+            border-radius: 50%; background: #ccc; border: 1px solid #999;
+        }
+        .record-player::before { top: 15px; left: 15px; box-shadow: 222px 0 0 #ccc; }
+        .record-player::after { bottom: 15px; left: 15px; box-shadow: 222px 0 0 #ccc; }
+
+        .vinyl-wrapper {
+            position: relative;
+            width: 220px; height: 220px; 
+        }
+        .vinyl {
+            width: 100%; height: 100%; 
+            background: #111;
+            border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 0 0 12px #2a2a2a, inset 0 0 0 24px #1a1a1a, inset 0 0 0 36px #222;
+        }
+        .record-player.playing .vinyl { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .tonearm-base {
+            position: absolute;
+            top: 25px; right: 25px;
+            width: 35px; height: 35px;
+            background: #ddd;
+            border: 2px solid var(--text-color);
+            border-radius: 50%;
+            z-index: 11;
+            box-shadow: 0 4px 5px rgba(0,0,0,0.2);
+        }
+        .tonearm-base::after {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 12px; height: 12px; background: #666; border-radius: 50%;
+        }
+
+        .tonearm {
+            position: absolute; 
+            top: 40px; right: 40px;
+            width: 8px; height: 125px;
+            background: silver;
+            border: 2px solid var(--text-color);
+            border-radius: 4px;
+            transform-origin: 4px 4px; 
+            transform: rotate(-25deg);
+            transition: transform 0.5s ease;
+            z-index: 10;
+        }
+        .tonearm::after {
+            content: ''; position: absolute;
+            bottom: -15px; left: -6px;
+            width: 16px; height: 25px;
+            background: #333;
+            border: 2px solid var(--text-color);
+            border-radius: 3px;
+        }
+        .record-player.playing .tonearm { transform: rotate(15deg); }
+
+        .vinyl-label {
+            width: 70px; height: 70px; 
+            background: var(--accent-color);
+            border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; border: 3px solid #fff;
+            overflow: hidden;
+        }
+        
+        .player-controls { 
+            width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
+        }
+        .btn-icon { 
+            font-size: 26px; background: var(--primary-color); color: white;
+            border: none; cursor: pointer; width: 64px; height: 64px; 
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(155, 34, 38, 0.4);
+            transition: transform 0.1s;
+        }
+        .btn-icon:active { transform: scale(0.9); }
+
+        .progress-bar { 
+            width: 85%; height: 8px; background: #ddd; border-radius: 4px; position: relative; overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .progress-thread { 
+            width: 0%; height: 100%; background: var(--primary-color); 
+            position: absolute; top: 0; left: 0; transition: width 0.1s linear;
+        }
+        
+        .letter-scroll {
+            flex-grow: 1; 
+            min-height: 120px;
+            max-height: 220px;
+            overflow-y: auto; 
+            background: #ffffff;
+            padding: 25px 30px; 
+            border-radius: 20px; 
+            width: 90%;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            margin-bottom: 10px;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .letter-scroll::-webkit-scrollbar { width: 6px; }
+        .letter-scroll::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 3px; }
+        
+        .letter-scroll p.handwriting {
+            text-align: center; 
+            line-height: 1.6;
+            font-size: 22px;
+            color: #444;
+        }
+
+
+        /* =========================================
+           PANTALLA 5: CUPONES 
+           ========================================= */
+        #screen-5 h2 { margin-bottom: 25px; }
+
+        .main-ticket {
+            width: 90%;
+            height: 120px;
+            background-color: #f1cbcb; 
+            border: 3px solid var(--text-color);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            position: relative;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+        }
+        .main-ticket::before {
+            content: ''; position: absolute;
+            top: -3px; right: 65px;
+            width: 24px; height: 12px;
+            background: var(--bg-color);
+            border: 3px solid var(--text-color);
+            border-top: none;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            z-index: 2;
+        }
+        .main-ticket::after {
+            content: ''; position: absolute;
+            bottom: -3px; right: 65px;
+            width: 24px; height: 12px;
+            background: var(--bg-color);
+            border: 3px solid var(--text-color);
+            border-bottom: none;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            z-index: 2;
+        }
+        
+        .ticket-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 3px dashed var(--text-color);
+            padding: 10px;
+        }
+        .ticket-content h3 {
+            font-size: 32px;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            color: var(--text-color);
+        }
+        .ticket-barcode {
+            width: 77px; 
+            padding: 15px 12px;
+            display: flex;
+            justify-content: center;
+        }
+        .barcode-lines {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                var(--text-color),
+                var(--text-color) 4px,
+                transparent 4px,
+                transparent 8px
+            );
+            opacity: 0.8;
+        }
+
+        .options-list {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid var(--text-color);
+            border-radius: 12px;
+            padding: 18px 22px;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .option-item:active { transform: scale(0.98); }
+        
+        .radio-circle {
+            width: 26px; height: 26px;
+            border: 2px solid var(--text-color);
+            border-radius: 50%;
+            margin-right: 18px;
+            display: flex; justify-content: center; align-items: center;
+            flex-shrink: 0;
+            transition: border-color 0.2s;
+        }
+        .radio-dot {
+            width: 14px; height: 14px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: none;
+        }
+        .option-item.selected .radio-circle { border-color: var(--primary-color); }
+        .option-item.selected .radio-dot { display: block; }
+        .option-item.selected { 
+            border-color: var(--primary-color); 
+            box-shadow: 0 4px 10px rgba(155, 34, 38, 0.15); 
+        }
+        
+        .option-text { flex-grow: 1; font-weight: 700; font-size: 17px; color: var(--text-color); }
+        .option-icon { font-size: 28px; }
+
+        .redeem-btn {
+            width: 90%;
+            margin-top: auto;
+            margin-bottom: 0; /* Controlado por el padding de la screen */
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background-color: var(--primary-color);
+        }
+
+        /* --- Botones Generales --- */
+        .btn {
+            background: var(--primary-color); color: white; border: none;
+            padding: 16px 32px; border-radius: 35px; font-weight: 600; font-size: 18px;
+            cursor: pointer; margin-top: 20px;
+            box-shadow: 0 6px 15px rgba(155, 34, 38, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.4s ease; 
+            font-family: var(--font-main);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(155, 34, 38, 0.6); }
+        .btn:active { transform: translateY(1px); }
+
+        /* Ocultar manteniendo el espacio ocupado */
+        .invisible {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- PANTALLA 1: The Unlock -->
+        <section id="screen-1" class="screen active">
+            <div class="red-header">
+                <h2>🤍 BIENVENIDA 🤍</h2>
+            </div>
+            
+            <div class="envelope-container" id="main-envelope">
+                <svg class="svg-envelope" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="196" height="136" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="4"/>
+                    <path d="M2 2 L100 75 L198 2" stroke="#333333" stroke-width="4" fill="#FAFAFA"/>
+                    <path d="M2 138 L75 75" stroke="#333333" stroke-width="4"/>
+                    <path d="M198 138 L125 75" stroke="#333333" stroke-width="4"/>
+                    <path d="M100 90 C 100 90, 80 72, 80 60 C 80 48, 100 48, 100 60 C 100 48, 120 48, 120 60 C 120 72, 100 90, 100 90 Z" fill="#9b2226" stroke="#333333" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <!-- Contenedor centrado dinámicamente -->
+            <div class="center-content">
+                <div class="welcome-text">
+                    <h3>PARA MI AMOR...</h3>
+                    <p>Un pequeño secreto...</p>
+                    <div class="arrow-down">↓</div>
+                </div>
+            </div>
+
+            <div class="ios-slider-container">
+                <span class="ios-slider-text">🤍 SLIDE TO UNLOCK</span>
+                <input type="range" id="ios-slider" min="0" max="100" value="0">
+            </div>
+        </section>
+
+        <!-- PANTALLA 2: Mural de Momentos -->
+        <section id="screen-2" class="screen">
+            <div class="content-wrapper">
+                
+                <!-- Contenedor centrado dinámicamente -->
+                <div class="center-content">
+                    <h2>'NUESTROS RECUERDOS'</h2>
+                    <p style="font-size: 15px; opacity: 0.7; margin-bottom: 20px;">(Desliza o toca las tarjetas)</p>
+                    
+                    <div class="gallery-wrapper">
+                        <button class="arrow-btn left" onclick="moveGallery(-1)">&#8592;</button>
+                        <div class="gallery-container" id="gallery-track">
+                            <!-- Generado desde Javascript -->
+                        </div>
+                        <button class="arrow-btn right" onclick="moveGallery(1)">&#8594;</button>
+                    </div>
+                </div>
+
+                <button class="btn nav-btn" onclick="nextScreen(3)">Ir al Corazonómetro ❤️</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: Corazonómetro -->
+        <section id="screen-3" class="screen">
+            <div class="content-wrapper">
+                
+                <!-- Contenedor centrado dinámicamente -->
+                <div class="center-content">
+                    <h2 id="meter-title">¿CUÁNTO TE AMO?</h2>
+                    
+                    <div class="corazonometro-wrapper">
+                        <div class="planet-container">
+                            <svg class="planet-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="15" cy="35" r="2.5" fill="#333"/>
+                                <circle cx="85" cy="45" r="2" fill="#333"/>
+                                <circle cx="25" cy="85" r="2" fill="#333"/>
+                                <circle cx="75" cy="20" r="1.5" fill="#333"/>
+                                <path d="M50 5 L50 15 M45 10 L55 10" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M85 80 L85 90 M80 85 L90 85" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="50" cy="50" r="22" fill="#5c1a3b" stroke="#333" stroke-width="3"/>
+                                <ellipse cx="50" cy="50" rx="40" ry="12" transform="rotate(-20 50 50)" stroke="#333" stroke-width="3" fill="none"/>
+                                <circle cx="15" cy="62" r="3" fill="#fff" stroke="#333" stroke-width="1.5"/>
+                                <circle cx="85" cy="38" r="2.5" fill="#fff" stroke="#333" stroke-width="1.5"/>
+                            </svg>
+                            <div class="infinito-text" id="infinito-text">¡INFINITO!</div>
+                        </div>
+
+                        <div class="slider-track-container">
+                            <div class="slider-track-bg">
+                                <div class="slider-fill-visual" id="slider-fill-visual"></div>
+                            </div>
+                            <input type="range" id="love-meter" min="0" max="100" value="0">
+                        </div>
+
+                        <p id="meter-text" class="meter-status">0%</p>
+                    </div>
+                </div>
+                
+                <button id="btn-to-music" class="btn nav-btn invisible" onclick="nextScreen(4)">Siguiente Sorpresa 🎵</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 4: Banda Sonora -->
+        <section id="screen-4" class="screen">
+            <div class="content-wrapper">
+                <h2>'NUESTRA CANCIÓN'</h2>
+                
+                <div class="record-player" id="record-player">
+                    <div class="vinyl-wrapper">
+                        <div class="vinyl">
+                            <div class="vinyl-label">👩‍❤️‍👨</div>
+                        </div>
+                    </div>
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm"></div>
+                    <audio id="love-song" src="/assets/musica/parati.mp3"></audio>
+                </div>
+                
+                <div class="player-controls">
+                    <button id="play-btn" class="btn-icon">▶</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-thread" id="progress-thread"></div>
+                </div>
+                
+                <div class="letter-scroll">
+                    <p class="handwriting">
+                        <span style="font-size: 16px; color: var(--primary-color); font-family: var(--font-main); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 15px; letter-spacing: 1px;">Letra de nuestro amor</span>
+                        Mi amor,<br><br>
+                        Esta melodía me recuerda a nosotros. A todas esas veces que nos hemos reído hasta llorar, y a los silencios cómodos que compartimos.<br><br>
+                        Quería hacer algo especial para recordarte lo mucho que significas para mí. Eres mi refugio, mi banda sonora favorita y el mejor "match" de mi vida.<br><br>
+                        Gracias por cada aventura. Te amo.<br><br>
+                        <span style="font-size: 18px; color: #777;">- Tu programador favorito -</span>
+                    </p>
+                </div>
+                
+                <button class="btn nav-btn" onclick="nextScreen(5)">El Regalo Final 🎁</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 5: Cupones -->
+        <section id="screen-5" class="screen">
+            <div class="content-wrapper">
+                <h2>♥ VALE REGALO ♥</h2>
+                
+                <div class="main-ticket">
+                    <div class="ticket-content">
+                        <h3>VALE<br>REGALO</h3>
+                    </div>
+                    <div class="ticket-barcode">
+                        <div class="barcode-lines"></div>
+                    </div>
+                </div>
+
+                <div class="options-list">
+                    <div class="option-item selected" onclick="selectOption(this, 'Un abrazo eterno')">
+                        <div class="radio-circle"><div class="radio-dot"></div></div>
+                        <span class="option-text">UN ABRAZO ETERNO</span>
+                        <span class="option-icon">🫂</span>
+                    </div>
+                    
+                    <div class="option-item" onclick="selectOption(this, 'Una cena romántica')">
+                        <div class="radio-circle"><div class="radio-dot"></div></div>
+                        <span class="option-text">UNA CENA ROMÁNTICA</span>
+                        <span class="option-icon">🍝</span>
+                    </div>
+                    
+                    <div class="option-item" onclick="selectOption(this, 'Una tarde de películas')">
+                        <div class="radio-circle"><div class="radio-dot"></div></div>
+                        <span class="option-text">UNA TARDE DE PELÍCULAS</span>
+                        <span class="option-icon">🎬</span>
+                    </div>
+
+                    <div class="option-item" onclick="selectOption(this, 'Un masaje relajante')">
+                        <div class="radio-circle"><div class="radio-dot"></div></div>
+                        <span class="option-text">UN MASAJE RELAJANTE</span>
+                        <span class="option-icon">💆‍♀️</span>
+                    </div>
+                </div>
+
+                <button class="btn nav-btn redeem-btn" onclick="submitRedeem(this)">CANJEAR CUPÓN ♥</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- Navegación General ---
+        function nextScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen-${screenNumber}`).classList.add('active');
+            
+            const appContainer = document.getElementById('app-container');
+            if(screenNumber === 3) {
+                updateMeterBackground(document.getElementById('love-meter').value);
+            } else {
+                appContainer.style.background = 'var(--bg-color)';
+            }
+        }
+
+        function shootConfetti(colors = ['#9b2226', '#d65a5a', '#ffffff']) {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: colors,
+                zIndex: 9999
+            });
+        }
+
+        // --- Pantalla 1: Desbloqueo Estilo iOS Antiguo ---
+        const iosSlider = document.getElementById('ios-slider');
+        const envelope = document.getElementById('main-envelope');
+        
+        iosSlider.addEventListener('input', (e) => {
+            let val = e.target.value;
+            envelope.style.transform = `scale(${1 + (val/250)})`;
+
+            if (val >= 95) {
+                e.target.value = 100;
+                shootConfetti();
+                setTimeout(() => nextScreen(2), 1000);
+            }
+        });
+
+        // --- Pantalla 2: Galería de Momentos ---
+        // Para cambiar las imágenes, agrega la ruta de tu foto en el atributo 'image', ej: image: "assets/fotos/foto1.jpg"
+        const memories = [
+            { text: "Nuestra primera cita...<br>01/01/22", emoji: "☕", class: "img-1", image: "" },
+            { text: "Aquel viaje inolvidable a la playa 🌊", emoji: "✈️", class: "img-2", image: "" },
+            { text: "Cuando adoptamos al perrito 🐶", emoji: "🐾", class: "img-3", image: "" },
+            { text: "Nuestro primer aniversario ❤️", emoji: "🥂", class: "img-1", image: "" }
+        ];
+        
+        let currentMemory = 0;
+        const galleryTrack = document.getElementById('gallery-track');
+
+        function initGallery() {
+            galleryTrack.innerHTML = ''; 
+            memories.forEach((mem, index) => {
+                const card = document.createElement('div');
+                card.className = 'polaroid hidden';
+                
+                // Lógica mejorada: Si hay imagen la pone de fondo, sino deja el emoji
+                let bgStyle = mem.image ? `background-image: url('${mem.image}'); background-size: cover; background-position: center;` : '';
+                let content = mem.image ? '' : mem.emoji;
+
+                card.innerHTML = `
+                    <div class="photo-placeholder ${mem.image ? '' : mem.class}" style="${bgStyle}">${content}</div>
+                    <p class="handwriting">${mem.text}</p>
+                `;
+                card.addEventListener('click', () => {
+                    if (card.classList.contains('next')) moveGallery(1);
+                    else if (card.classList.contains('prev')) moveGallery(-1);
+                });
+                galleryTrack.appendChild(card);
+            });
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const cards = document.querySelectorAll('.polaroid');
+            const len = cards.length;
+            cards.forEach((card, i) => {
+                if (i === currentMemory) {
+                    card.className = 'polaroid current';
+                } else if (i === (currentMemory + 1) % len) {
+                    card.className = 'polaroid next';
+                } else if (i === (currentMemory - 1 + len) % len) {
+                    card.className = 'polaroid prev';
+                } else {
+                    card.className = 'polaroid hidden';
+                }
+            });
+        }
+
+        function moveGallery(dir) {
+            currentMemory = (currentMemory + dir + memories.length) % memories.length;
+            updateGallery();
+        }
+
+        let touchStartX = 0;
+        galleryTrack.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+        galleryTrack.addEventListener('touchend', e => {
+            let touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 40) moveGallery(1); 
+            if (touchEndX - touchStartX > 40) moveGallery(-1); 
+        }, {passive: true});
+
+        initGallery();
+
+        // --- Pantalla 3: Corazonómetro ---
+        const loveMeter = document.getElementById('love-meter');
+        const meterText = document.getElementById('meter-text');
+        const meterTitle = document.getElementById('meter-title');
+        const btnToMusic = document.getElementById('btn-to-music');
+        const appContainer = document.getElementById('app-container');
+        const infinitoText = document.getElementById('infinito-text');
+        const sliderFillVisual = document.getElementById('slider-fill-visual');
+
+        function updateMeterBackground(val) {
+            appContainer.style.background = `linear-gradient(to top, #f3c8c8 ${val}%, var(--bg-color) ${val}%)`;
+        }
+
+        loveMeter.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            meterText.innerText = `${val}%`;
+            
+            sliderFillVisual.style.height = `${val}%`;
+            updateMeterBackground(val);
+
+            if (val < 100) {
+                meterTitle.innerText = "¿CUÁNTO TE AMO?";
+                infinitoText.classList.remove('visible');
+                btnToMusic.classList.add('invisible');
+            }
+
+            if (val === 100) {
+                meterText.innerText = "";
+                infinitoText.classList.add('visible');
+                btnToMusic.classList.remove('invisible');
+                
+                shootConfetti(['#5c1a3b', '#9b2226', '#ffffff']);
+                
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100, 50, 200]);
+                }
+            }
+        });
+
+        // --- Pantalla 4: Reproductor de Música ---
+        const playBtn = document.getElementById('play-btn');
+        const recordPlayer = document.getElementById('record-player');
+        const progressThread = document.getElementById('progress-thread');
+        const audio = document.getElementById('love-song');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Asegúrate de colocar el archivo mp3 en la ruta correcta.", e));
+                playBtn.innerHTML = "⏸";
+                recordPlayer.classList.add('playing');
+            } else {
+                audio.pause();
+                playBtn.innerHTML = "▶";
+                recordPlayer.classList.remove('playing');
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                progressThread.style.width = `${progress}%`;
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.innerHTML = "▶";
+            recordPlayer.classList.remove('playing');
+            progressThread.style.width = `0%`;
+        });
+
+        // --- Pantalla 5: Cupones ---
+        let selectedCoupon = 'Un abrazo eterno'; 
+
+        function selectOption(element, value) {
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedCoupon = value;
+        }
+
+        function submitRedeem(btn) {
+            shootConfetti(['#9b2226', '#d65a5a', '#ffffff']);
+            
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<span style="width:100%; text-align:center;">CANJEANDO... 💖</span>`;
+            
+            const phoneNumber = "00000000000"; 
+            const message = encodeURIComponent(`¡Hola amor! Acabo de canjear mi cupón interactivo: *${selectedCoupon}*. ¡Dime a qué hora empezamos! ❤️✨`);
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
