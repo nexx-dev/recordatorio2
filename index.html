@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para mi niña ✨</title>
+    <title>Para mi Amor</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
     <!-- Librería de Confeti -->
@@ -60,13 +60,13 @@
             overflow-x: hidden;
         }
 
-        /* Ajuste global para que el fondo de todas las pantallas sea exacto */
+        /* Ajuste global para subir los botones incrementando el padding inferior */
         #screen-1 {
-            padding: 0 0 40px 0; /* Padding inferior para el botón */
+            padding: 0 0 70px 0; /* Padding inferior incrementado */
             justify-content: flex-start;
         }
         #screen-2, #screen-3, #screen-4, #screen-5 {
-            padding: 0 20px 40px 20px; /* Padding inferior idéntico al screen 1 */
+            padding: 0 20px 70px 20px; /* Padding inferior incrementado */
             justify-content: flex-start;
         }
 
@@ -90,7 +90,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Clase para centrar el contenido verticalmente en el espacio sobrante */
+        /* Clase para centrar el contenido verticalmente y empujarlo hacia arriba */
         .center-content {
             flex-grow: 1;
             display: flex;
@@ -98,6 +98,7 @@
             justify-content: center;
             align-items: center;
             width: 100%;
+            padding-bottom: 40px; /* Esto empuja visualmente el centro hacia arriba */
         }
 
         h2 { 
@@ -115,8 +116,8 @@
            ========================================= */
         .red-header {
             width: 100%;
-            height: 35vh; /* Altura ajustada */
-            min-height: 220px;
+            height: 30vh; /* Altura reducida para que el contenido suba */
+            min-height: 180px; /* Altura reducida */
             background-color: var(--primary-color);
             display: flex;
             justify-content: center;
@@ -137,7 +138,7 @@
         }
 
         .envelope-container {
-            margin-top: -75px; /* Mitad de la altura del SVG (150/2) para que cruce la línea exactamente */
+            margin-top: -75px; 
             z-index: 2;
             transition: transform 0.3s;
         }
@@ -187,8 +188,8 @@
             border: 3px solid var(--text-color);
             border-radius: 35px;
             position: relative;
-            margin-top: auto; /* Empuja el slider hacia abajo */
-            margin-bottom: 0; /* Controlado por el padding de .screen */
+            margin-top: auto; 
+            margin-bottom: 0; 
             background: transparent;
             display: flex;
             align-items: center;
@@ -245,18 +246,18 @@
         .content-wrapper {
             width: 100%;
             max-width: 500px;
-            height: 100%; /* Forzar altura completa para distribuir elementos */
+            height: 100%; 
             display: flex;
             flex-direction: column;
             align-items: center;
             z-index: 2; 
-            padding-top: 40px;
+            padding-top: 20px; /* Reducido para que el título suba */
         }
 
         /* Asegurar que los botones de navegación vayan al final */
         .nav-btn {
             margin-top: auto !important; 
-            margin-bottom: 0 !important; /* El padding inferior ahora lo da .screen */
+            margin-bottom: 0 !important; 
         }
 
         /* --- Pantalla 2: Galería --- */
@@ -391,7 +392,7 @@
             right: 10%;
             top: 20px;
             font-family: var(--font-hand);
-            font-size: 26px; /* Letra ajustada para ser un poco más pequeña */
+            font-size: 26px; 
             color: var(--text-color);
             font-weight: bold;
             transform: rotate(-10deg);
@@ -406,7 +407,7 @@
         .slider-track-container {
             position: relative;
             width: 70px; 
-            height: 380px; /* Altura incrementada para aprovechar el espacio */
+            height: 380px; 
             display: flex;
             justify-content: center;
             margin: 10px 0;
@@ -439,7 +440,7 @@
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%) rotate(-90deg);
-            width: 380px; /* Ajustado para coincidir con la altura del contenedor */
+            width: 380px; 
             height: 70px; 
             appearance: none;
             background: transparent;
@@ -475,7 +476,7 @@
             border: 3px solid var(--text-color);
             border-radius: 20px;
             position: relative;
-            margin: 15px 0 20px 0;
+            margin: 10px 0 15px 0;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.05), 0 8px 15px rgba(0,0,0,0.1);
             display: flex;
             justify-content: center;
@@ -551,7 +552,7 @@
         }
         
         .player-controls { 
-            width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
+            width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
         }
         .btn-icon { 
             font-size: 26px; background: var(--primary-color); color: white;
@@ -564,7 +565,7 @@
 
         .progress-bar { 
             width: 85%; height: 8px; background: #ddd; border-radius: 4px; position: relative; overflow: hidden;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
         }
         .progress-thread { 
@@ -599,7 +600,7 @@
         /* =========================================
            PANTALLA 5: CUPONES 
            ========================================= */
-        #screen-5 h2 { margin-bottom: 25px; }
+        #screen-5 h2 { margin-bottom: 20px; }
 
         .main-ticket {
             width: 90%;
@@ -607,7 +608,7 @@
             background-color: #f1cbcb; 
             border: 3px solid var(--text-color);
             border-radius: 12px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             display: flex;
             position: relative;
             box-shadow: 0 6px 0 rgba(0,0,0,0.1);
@@ -673,8 +674,8 @@
             width: 90%;
             display: flex;
             flex-direction: column;
-            gap: 18px;
-            margin-bottom: 25px;
+            gap: 15px;
+            margin-bottom: 20px;
         }
         .option-item {
             display: flex;
@@ -682,7 +683,7 @@
             background: white;
             border: 2px solid var(--text-color);
             border-radius: 12px;
-            padding: 18px 22px;
+            padding: 16px 20px;
             cursor: pointer;
             transition: transform 0.1s, box-shadow 0.2s, border-color 0.2s;
         }
@@ -710,13 +711,13 @@
             box-shadow: 0 4px 10px rgba(155, 34, 38, 0.15); 
         }
         
-        .option-text { flex-grow: 1; font-weight: 700; font-size: 17px; color: var(--text-color); }
-        .option-icon { font-size: 28px; }
+        .option-text { flex-grow: 1; font-weight: 700; font-size: 16px; color: var(--text-color); }
+        .option-icon { font-size: 26px; }
 
         .redeem-btn {
             width: 90%;
             margin-top: auto;
-            margin-bottom: 0; /* Controlado por el padding de la screen */
+            margin-bottom: 0; 
             padding: 20px;
             font-size: 20px;
             font-weight: 700;
@@ -854,7 +855,7 @@
                     </div>
                     <div class="tonearm-base"></div>
                     <div class="tonearm"></div>
-                    <audio id="love-song" src="assets/music/ContigoSiempre-AlejandroFernandez.mp3"></audio>
+                    <audio id="love-song" src="assets/musica/ContigoSiempre-AlejandroFernandez.mp3"></audio>
                 </div>
                 
                 <div class="player-controls">
@@ -868,72 +869,14 @@
                 <div class="letter-scroll">
                     <p class="handwriting">
                         <span style="font-size: 16px; color: var(--primary-color); font-family: var(--font-main); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 15px; letter-spacing: 1px;">Letra de nuestro amor</span>
-                        Le doy gracias al destino
-                        Por cruzarte en mi camino
-                        No sé qué sería de mi vida
-                        Si, conmigo, tú no estuvieras hoy<br>
-
-                        No hay nada más hermoso
-                        Que acompañarte en cada momento
-                        Momentos buenos o malos
-                        Siguen firmes mis sentimientos
-                        Por ti, no cambian<br>
-
-                        Sabes muy bien que al lado tuyo
-                        Quiero estar en un futuro
-                        Envejecer a tu lado
-                        Sería lo mejor que me podría pasar<br>
-
-                        Y yo quiero estar contigo siempre
-                        Y es que cada día que pasa, más crece
-                        Este sentimiento por ti, mi amor
-                        No hay ninguna duda de que tuyo es mi corazón<br>
-
-                        Y yo quiero estar contigo siempre
-                        Y es que cada día que pasa, más crece
-                        Este sentimiento por ti, mi amor
-                        No hay ninguna duda de que tuyo es mi corazón<br>
-
-                        Y es que yo no imagino un mundo sin ti, mi amor
-                        Tú eres la única que a mi vida le da la razón
-                        Eres la causa y el motivo de mi inspiración
-                        Te amo, te amo<br>
-
-                        Yo jamás pensé que me llegaría a enamorar
-                        De una manera tan loca que no puedo controlar
-                        Eres lo más lindo que a mi vida Dios le pudo brindar
-                        Te amo, te amo<br>
-
-                        Yo solo quiero estar contigo siempre
-                        Yo sé muy bien lo que conmigo sientes
-                        Y así nomás y así nomás, me enamoré
-                        Y así nomás y así nomás, te enamoré<br>
-
-                        Yo solo quiero estar contigo siempre
-                        Yo sé muy bien lo que conmigo sientes
-                        Y así nomás y así nomás, me enamoré
-                        Y así nomás y así nomás, te enamoré<br>
-
-                        Solo quiero cuidarte, el alma llenarte
-                        Con besos, juraré despertarte
-                        Porque con solo mirarte, aprendí a no olvidarte
-                        Y solo sigo adorándote<br>
-
-                        Y yo quiero estar contigo siempre (esto es amor)
-                        Y es que cada día que pasa (pasa), más crece
-                        Este sentimiento por ti (mi corazón), mi amor
-                        No hay ninguna duda de que tuyo es mi corazón<br>
-
-                        Yo quiero estar contigo siempre (esto es amor)
-                        Y es que cada día que pasa (pasa), más crece
-                        Este sentimiento por ti (mi corazón), mi amor
-                        No hay ninguna duda de que tuyo es mi corazón<br>
-
-                        Uh, uh, uh, uh, uh
-                        Uh, uh, uh, uh, uh
-                        Uh, uh, uh, uh, uh
-                        Uh, uh, uh, uh, uh<br><br>
-                        <span style="font-size: 18px; color: #777;">- Tu niño 😊 -</span>
+                        "Te miré y el mundo se detuvo un momento<br>
+                        Me acerqué y te juro que me faltaba el aliento<br>
+                        Yo no sé cómo lo haces, pero me tienes volando<br>
+                        Y no quiero bajar si no es para estarte besando...<br><br>
+                        Contigo quiero amor, contigo quiero vida<br>
+                        Contigo quiero todo, contigo no hay salida<br>
+                        Contigo para siempre, contigo cada día..."<br><br>
+                        <span style="font-size: 18px; color: #777;">- Tu programador favorito -</span>
                     </p>
                 </div>
                 
@@ -1030,10 +973,10 @@
         // Rutas y textos actualizados según los momentos que pediste
         const memories = [
             { text: "Mi novia hermosa ❤️", emoji: "🥰", class: "img-1", image: "assets/img/novia.jpg" },
-            { text: "Nuestro primer mes...<br>Pura magia ✨", emoji: "☕", class: "img-2", image: "assets/img/primer-mes.jpg" },
-            { text: "Me encanta tus labios 👄", emoji: "❤️", class: "img-3", image: "assets/img/me-encanta-tus-labios.jpg" },
-            { text: "Jugando juntos 🎮", emoji: "🕹️", class: "img-1", image: "assets/img/jugando-juntos.jpg" },
-            { text: "Un momento random 🤪", emoji: "📸", class: "img-2", image: "assets/img/momento-random.jpg" }
+            { text: "Nuestra primera cita...<br>Pura magia ✨", emoji: "☕", class: "img-2", image: "assets/img/primera-cita.jpg" },
+            { text: "Nuestro primer aniversario 🥂", emoji: "❤️", class: "img-3", image: "assets/img/aniversario.jpg" },
+            { text: "Jugando juntos 🎮", emoji: "🕹️", class: "img-1", image: "assets/img/jugando.jpg" },
+            { text: "Un momento random 🤪", emoji: "📸", class: "img-2", image: "assets/img/random.jpg" }
         ];
         
         let currentMemory = 0;
