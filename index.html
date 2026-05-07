@@ -76,6 +76,20 @@
             transform: scale(1);
         }
 
+        /* --- Nuevas animaciones de entrada --- */
+        .animate-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* Clase para centrar el contenido verticalmente en el espacio sobrante */
         .center-content {
             flex-grow: 1;
@@ -377,7 +391,7 @@
             right: 10%;
             top: 20px;
             font-family: var(--font-hand);
-            font-size: 32px;
+            font-size: 26px; /* Letra ajustada para ser un poco más pequeña */
             color: var(--text-color);
             font-weight: bold;
             transform: rotate(-10deg);
@@ -736,11 +750,11 @@
         
         <!-- PANTALLA 1: The Unlock -->
         <section id="screen-1" class="screen active">
-            <div class="red-header">
-                <h2>🤍 BIENVENIDA 🤍</h2>
+            <div class="red-header animate-up">
+                <h2>🤍 Bienvenida mi niña ✨ 🤍</h2>
             </div>
             
-            <div class="envelope-container" id="main-envelope">
+            <div class="envelope-container animate-up delay-1" id="main-envelope">
                 <svg class="svg-envelope" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="2" width="196" height="136" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="4"/>
                     <path d="M2 2 L100 75 L198 2" stroke="#333333" stroke-width="4" fill="#FAFAFA"/>
@@ -752,15 +766,15 @@
 
             <!-- Contenedor centrado dinámicamente -->
             <div class="center-content">
-                <div class="welcome-text">
+                <div class="welcome-text animate-up delay-2">
                     <h3>PARA MI AMOR...</h3>
-                    <p>Un pequeño secreto...</p>
+                    <p style="padding: 0 15px; font-size: 15px;">Cada instante contigo es un regalo.<br>Tengo algo muy especial preparado solo para ti...</p>
                     <div class="arrow-down">↓</div>
                 </div>
             </div>
 
-            <div class="ios-slider-container">
-                <span class="ios-slider-text">🤍 SLIDE TO UNLOCK</span>
+            <div class="ios-slider-container animate-up delay-3">
+                <span class="ios-slider-text">🤍 deslizaParaDesbloquear</span>
                 <input type="range" id="ios-slider" min="0" max="100" value="0">
             </div>
         </section>
@@ -840,7 +854,7 @@
                     </div>
                     <div class="tonearm-base"></div>
                     <div class="tonearm"></div>
-                    <audio id="love-song" src="/assets/musica/parati.mp3"></audio>
+                    <audio id="love-song" src="assets/music/ContigoSiempre-AlejandroFernandez.mp3"></audio>
                 </div>
                 
                 <div class="player-controls">
@@ -854,11 +868,72 @@
                 <div class="letter-scroll">
                     <p class="handwriting">
                         <span style="font-size: 16px; color: var(--primary-color); font-family: var(--font-main); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 15px; letter-spacing: 1px;">Letra de nuestro amor</span>
-                        Mi amor,<br><br>
-                        Esta melodía me recuerda a nosotros. A todas esas veces que nos hemos reído hasta llorar, y a los silencios cómodos que compartimos.<br><br>
-                        Quería hacer algo especial para recordarte lo mucho que significas para mí. Eres mi refugio, mi banda sonora favorita y el mejor "match" de mi vida.<br><br>
-                        Gracias por cada aventura. Te amo.<br><br>
-                        <span style="font-size: 18px; color: #777;">- Tu programador favorito -</span>
+                        Le doy gracias al destino
+                        Por cruzarte en mi camino
+                        No sé qué sería de mi vida
+                        Si, conmigo, tú no estuvieras hoy<br>
+
+                        No hay nada más hermoso
+                        Que acompañarte en cada momento
+                        Momentos buenos o malos
+                        Siguen firmes mis sentimientos
+                        Por ti, no cambian<br>
+
+                        Sabes muy bien que al lado tuyo
+                        Quiero estar en un futuro
+                        Envejecer a tu lado
+                        Sería lo mejor que me podría pasar<br>
+
+                        Y yo quiero estar contigo siempre
+                        Y es que cada día que pasa, más crece
+                        Este sentimiento por ti, mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Y yo quiero estar contigo siempre
+                        Y es que cada día que pasa, más crece
+                        Este sentimiento por ti, mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Y es que yo no imagino un mundo sin ti, mi amor
+                        Tú eres la única que a mi vida le da la razón
+                        Eres la causa y el motivo de mi inspiración
+                        Te amo, te amo<br>
+
+                        Yo jamás pensé que me llegaría a enamorar
+                        De una manera tan loca que no puedo controlar
+                        Eres lo más lindo que a mi vida Dios le pudo brindar
+                        Te amo, te amo<br>
+
+                        Yo solo quiero estar contigo siempre
+                        Yo sé muy bien lo que conmigo sientes
+                        Y así nomás y así nomás, me enamoré
+                        Y así nomás y así nomás, te enamoré<br>
+
+                        Yo solo quiero estar contigo siempre
+                        Yo sé muy bien lo que conmigo sientes
+                        Y así nomás y así nomás, me enamoré
+                        Y así nomás y así nomás, te enamoré<br>
+
+                        Solo quiero cuidarte, el alma llenarte
+                        Con besos, juraré despertarte
+                        Porque con solo mirarte, aprendí a no olvidarte
+                        Y solo sigo adorándote<br>
+
+                        Y yo quiero estar contigo siempre (esto es amor)
+                        Y es que cada día que pasa (pasa), más crece
+                        Este sentimiento por ti (mi corazón), mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Yo quiero estar contigo siempre (esto es amor)
+                        Y es que cada día que pasa (pasa), más crece
+                        Este sentimiento por ti (mi corazón), mi amor
+                        No hay ninguna duda de que tuyo es mi corazón<br>
+
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh
+                        Uh, uh, uh, uh, uh<br><br>
+                        <span style="font-size: 18px; color: #777;">- Tu niño 😊 -</span>
                     </p>
                 </div>
                 
@@ -881,10 +956,10 @@
                 </div>
 
                 <div class="options-list">
-                    <div class="option-item selected" onclick="selectOption(this, 'Un abrazo eterno')">
+                    <div class="option-item selected" onclick="selectOption(this, 'Un beso por video')">
                         <div class="radio-circle"><div class="radio-dot"></div></div>
-                        <span class="option-text">UN ABRAZO ETERNO</span>
-                        <span class="option-icon">🫂</span>
+                        <span class="option-text">UN BESO POR VIDEO</span>
+                        <span class="option-icon">💋</span>
                     </div>
                     
                     <div class="option-item" onclick="selectOption(this, 'Una cena romántica')">
@@ -899,10 +974,10 @@
                         <span class="option-icon">🎬</span>
                     </div>
 
-                    <div class="option-item" onclick="selectOption(this, 'Un masaje relajante')">
+                    <div class="option-item" onclick="selectOption(this, 'Dibujar juntos por video llamada')">
                         <div class="radio-circle"><div class="radio-dot"></div></div>
-                        <span class="option-text">UN MASAJE RELAJANTE</span>
-                        <span class="option-icon">💆‍♀️</span>
+                        <span class="option-text">DIBUJAR JUNTOS POR VIDEOLLAMADA</span>
+                        <span class="option-icon">🎨</span>
                     </div>
                 </div>
 
@@ -952,12 +1027,13 @@
         });
 
         // --- Pantalla 2: Galería de Momentos ---
-        // Para cambiar las imágenes, agrega la ruta de tu foto en el atributo 'image', ej: image: "assets/fotos/foto1.jpg"
+        // Rutas y textos actualizados según los momentos que pediste
         const memories = [
-            { text: "Nuestra primera cita...<br>01/01/22", emoji: "☕", class: "img-1", image: "" },
-            { text: "Aquel viaje inolvidable a la playa 🌊", emoji: "✈️", class: "img-2", image: "" },
-            { text: "Cuando adoptamos al perrito 🐶", emoji: "🐾", class: "img-3", image: "" },
-            { text: "Nuestro primer aniversario ❤️", emoji: "🥂", class: "img-1", image: "" }
+            { text: "Mi novia hermosa ❤️", emoji: "🥰", class: "img-1", image: "assets/img/novia.jpg" },
+            { text: "Nuestro primer mes...<br>Pura magia ✨", emoji: "☕", class: "img-2", image: "assets/img/primer-mes.jpg" },
+            { text: "Me encanta tus labios 👄", emoji: "❤️", class: "img-3", image: "assets/img/me-encanta-tus-labios.jpg" },
+            { text: "Jugando juntos 🎮", emoji: "🕹️", class: "img-1", image: "assets/img/jugando-juntos.jpg" },
+            { text: "Un momento random 🤪", emoji: "📸", class: "img-2", image: "assets/img/momento-random.jpg" }
         ];
         
         let currentMemory = 0;
@@ -1088,7 +1164,7 @@
         });
 
         // --- Pantalla 5: Cupones ---
-        let selectedCoupon = 'Un abrazo eterno'; 
+        let selectedCoupon = 'Un beso por video'; // Valor seleccionado por defecto
 
         function selectOption(element, value) {
             document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
